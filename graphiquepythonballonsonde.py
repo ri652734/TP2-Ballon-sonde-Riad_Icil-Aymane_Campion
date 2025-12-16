@@ -13,16 +13,16 @@ alt = []
 with open("Donnees.csv", newline= "") as f:
     reader = csv.reader(f, delimiter=';')
     next(reader)
-    for row in reader:
-        if len(row) >= 2:
-            h,m,s = row[0].split(":")
+    for colonne in reader:
+        if len(colonne) >= 2:
+            h,m,s = colonne[0].split(":")
             sec = int(h)*3600 + int (m)*60 + float(s)
             x1.append(sec)
-            y1.append(float(row[8]))
-            y2.append(float(row[5]))
-            y3tempext.append(float(row[6]))
-            xvitesse.append(float(row[3]))
-            alt.append(float(row[3]))
+            y1.append(float(colonne[8]))
+            y2.append(float(colonne[5]))
+            y3tempext.append(float(colonne[6]))
+            xvitesse.append(float(colonne[3]))
+            alt.append(float(colonne[3]))
 
 ## Pression en fonction du temps en sec (PLus le ballon monte moins il y a d'air au dessus de lui donc la pression atmosphérique diminue puis le ballon eclat et redescends donc la pression rechute)
 plt.plot(x1,y1)
