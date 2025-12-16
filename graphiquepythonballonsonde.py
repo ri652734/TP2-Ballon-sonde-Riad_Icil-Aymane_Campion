@@ -1,21 +1,21 @@
 import csv
 import matplotlib.pyplot as plt
 
-x1 = []
-y1 = []
-y2 = []
-y3tempext = []
-xvitesse = []
-alt = []
+x1 = [] ##Pression
+y1 = [] ##Temps en secondes
+y2 = [] ##Température intérieur 
+y3tempext = [] ## Température extérieur
+xvitesse = [] ##Vitesse
+alt = [] ##Altitude
 
 
 
-with open("Donnees.csv", newline= "") as f:
+with open("Donnees.csv", newline= "") as f: ##importation du fichier csv
     reader = csv.reader(f, delimiter=';')
     next(reader)
     for colonne in reader:
         if len(colonne) >= 2:
-            h,m,s = colonne[0].split(":")
+            h,m,s = colonne[0].split(":") ## afin de convertir de temps en secondes pour faire le graphique
             sec = int(h)*3600 + int (m)*60 + float(s)
             x1.append(sec)
             y1.append(float(colonne[8]))
